@@ -102,7 +102,7 @@ export default function Page() {
           Garimpo Fitness
         </h1>
         <p className="mt-3 text-center text-blue-100 font-medium px-4 leading-relaxed drop-shadow">
-          Os melhores preços do <span className="text-yellow-300 font-bold underline decoration-yellow-300/50">Mercado Livre</span> separados e testadas para você!
+          As melhores Ofertas do <span className="text-yellow-300 font-bold underline decoration-yellow-300/50">Mercado Livre</span> separadas você!
         </p>
 
         <div className="w-full mt-10 flex flex-col gap-4 pb-12">
