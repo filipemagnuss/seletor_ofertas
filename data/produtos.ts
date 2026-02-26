@@ -2,7 +2,7 @@ export const produtos = [
   { 
     id: 3, 
     nome: "Creatina Soldiers 500g", 
-    preco: "R$ 44,90", 
+    preco: "R$ 39,67", 
     descricao: "+1 Milhão de vendas! 100% Pura.", 
     imagem: "/produtos/creatina_soldiers.webp", 
     linkUrl: "https://mercadolivre.com/sec/1AJEpCH", 
@@ -46,7 +46,7 @@ export const produtos = [
   { 
     id: 5, 
     nome: "Testo Essencial Labs", 
-    preco: "R$ 54,77", 
+    preco: "R$ 59,77", 
     descricao: "Feno Grego + Boro + Zinco", 
     imagem: "/produtos/suplemento.webp", 
     linkUrl: "https://mercadolivre.com/sec/2bVJuT3", 

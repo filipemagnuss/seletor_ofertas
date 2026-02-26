@@ -1,12 +1,33 @@
-import React, { use } from 'react';
+'use client';
+
+import React, { use, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ShoppingCart, ArrowLeft, Star, CheckCircle2, ShieldCheck } from 'lucide-react';
+
+import { ShoppingCart, ArrowLeft, Star, CheckCircle2, ShieldCheck, TrendingUp, MessageCircle } from 'lucide-react';
 import { produtos } from '../../../data/produtos';
 
 export default function PaginaProduto({ params }: { params: Promise<{ id: string }> }) {
   const resolvidoParams = use(params);
+  const carrosselRef = useRef<HTMLDivElement>(null);
 
   const produto = produtos.find((p) => p.id.toString() === resolvidoParams.id);
+  const outrosProdutos = produtos.filter((p) => p.id.toString() !== resolvidoParams.id);
+
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      if (carrosselRef.current) {
+        const { scrollLeft, scrollWidth, clientWidth } = carrosselRef.current;
+        
+        if (scrollLeft + clientWidth >= scrollWidth - 10) {
+          carrosselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          carrosselRef.current.scrollBy({ left: clientWidth, behavior: 'smooth' });
+        }
+      }
+    }, 3000);
+
+    return () => clearInterval(intervalo);
+  }, []);
 
   if (!produto) {
     return (
@@ -20,7 +41,7 @@ export default function PaginaProduto({ params }: { params: Promise<{ id: string
   }
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black text-white pb-12">
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black text-white pb-28">
       
       <nav className="p-4 flex items-center border-b border-white/10 bg-black/20 backdrop-blur-md sticky top-0 z-50">
         <Link href="/" className="flex items-center gap-2 text-white/70 hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-full border border-white/10 text-sm font-medium">
@@ -30,6 +51,7 @@ export default function PaginaProduto({ params }: { params: Promise<{ id: string
       </nav>
 
       <main className="max-w-xl mx-auto px-4 pt-8">
+
         <div className="bg-white/5 rounded-3xl p-6 border border-white/10 backdrop-blur-xl shadow-2xl mb-8">
           <div className="relative">
             <img 
@@ -73,21 +95,70 @@ export default function PaginaProduto({ params }: { params: Promise<{ id: string
             ))}
           </div>
         </div>
-
-        <div className="sticky bottom-6 z-40 px-2">
+        <div className="mb-12 px-2">
           <a 
-            href={produto.linkUrl} 
-            target="_blank" 
+            href="https://chat.whatsapp.com/EsM3SmESuGz4Zmo3GjqIgm"
+            target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-5 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-blue-500/20 text-lg border border-blue-400/30 group"
+            className="w-full bg-green-500 hover:bg-green-600 text-white font-black py-4 px-2 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-green-500/30 text-[15px] sm:text-lg border border-green-400/30 group relative overflow-hidden"
           >
-            <ShoppingCart size={24} className="group-hover:scale-110 transition-transform" />
-            COMPRAR COM DESCONTO AGORA
+
+            <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-shine" />
+            
+            <MessageCircle size={28} className="flex-shrink-0 group-hover:scale-110 transition-transform" />
+            <span className="text-center leading-tight">ENTRAR NO GRUPO DE OFERTAS EXCLUSIVAS</span>
           </a>
-          <p className="text-center text-xs text-white/40 mt-3 font-medium flex items-center justify-center gap-1">
-            <ShieldCheck size={12} /> Compra 100% segura. Você será redirecionado para o app oficial.
-          </p>
         </div>
+
+        <div className="mb-8 px-2">
+          <h2 className="text-xl font-bold mb-4 flex items-center gap-2 text-yellow-400 animate-pulse">
+            <TrendingUp size={24} /> Aproveite e veja também:
+          </h2>
+          
+          <div 
+            ref={carrosselRef}
+            className="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] scroll-smooth"
+          >
+            {outrosProdutos.map((item) => (
+              <Link
+                key={item.id}
+                href={`/produto/${item.id}`}
+                className="flex-shrink-0 w-[calc(50%-8px)] bg-white/5 rounded-2xl border border-white/10 p-3 snap-start hover:bg-white/10 transition-colors shadow-lg"
+              >
+                <img 
+                  src={item.imagem} 
+                  alt={item.nome} 
+                  className="w-full h-32 object-cover rounded-xl mb-3 bg-black/40 border border-white/5" 
+                />
+                <h3 className="font-bold text-sm text-white line-clamp-2 mb-1 leading-snug h-10">
+                  {item.nome}
+                </h3>
+                <span className="text-yellow-400 font-black text-lg block mt-1">
+                  {item.preco}
+                </span>
+                <span className="text-xs text-blue-400 mt-2 block font-medium">Ver detalhes →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="fixed bottom-0 left-0 w-full p-4 z-40 bg-gradient-to-t from-black via-black/90 to-transparent">
+          <div className="max-w-xl mx-auto">
+            <a 
+              href={produto.linkUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-blue-500/30 text-lg border border-blue-400/30 group"
+            >
+              <ShoppingCart size={24} className="group-hover:scale-110 transition-transform" />
+              COMPRAR COM DESCONTO
+            </a>
+            <p className="text-center text-xs text-white/50 mt-2 font-medium flex items-center justify-center gap-1 drop-shadow-md">
+              <ShieldCheck size={12} /> Compra 100% segura. Você será redirecionado para a loja oficial.
+            </p>
+          </div>
+        </div>
+
       </main>
     </div>
   );
