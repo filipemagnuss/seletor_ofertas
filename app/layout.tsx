@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,13 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Garimpo Fitness | Melhores Ofertas Mercado Livre",
-  description: "As melhores ofertas de suplementos e acessórios fitness separadas para você.",
-  openGraph: {
-    title: "Garimpo Fitness",
-    description: "Ofertas selecionadas e testadas!",
-    images: ["/logo.png"],
-  },
+  title: "Garimpo Fitness | As Melhores Ofertas",
+  description: "Encontre os melhores suplementos e acessórios fitness com os menores preços.",
 };
 
 export default function RootLayout({
@@ -41,7 +37,7 @@ export default function RootLayout({
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', 'SEU_ID_DO_PIXEL_AQUI'); 
+            fbq('init', '964893975525945');
             fbq('track', 'PageView');
           `}
         </Script>
@@ -50,6 +46,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
